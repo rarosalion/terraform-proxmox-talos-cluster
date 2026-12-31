@@ -59,7 +59,7 @@ resource "proxmox_virtual_environment_vm" "controlplane" {
     iothread     = true
     cache        = "writethrough"
     discard      = "on"
-    ssd          = true
+    ssd          = each.value.ssd_emulation
     file_format  = "raw"
     size         = each.value.disk
     file_id      = proxmox_download_file.this.id

@@ -28,6 +28,7 @@ variable "controlplane" {
       cpu    = number
       memory = number
       disk   = number
+      ssd_emulation = optional(bool, true) # Present the disk to the guest as an SSD; turn off for HDD-backed datastores
     })
     overrides = optional(map(object({
       datastore    = optional(string, null)
@@ -92,6 +93,7 @@ variable "worker" {
       cpu       = number
       memory    = number
       disk      = number
+      ssd_emulation = optional(bool, true) # Present the disk to the guest as an SSD; turn off for HDD-backed datastores
     })
     overrides = optional(map(object({
       datastore    = optional(string, null)
