@@ -90,6 +90,8 @@ locals {
         var.controlplane.specs.disk
       )
 
+      ssd_emulation = var.controlplane.specs.ssd_emulation
+
       install_disk = coalesce(
         try(var.controlplane.overrides[format("controlplane-%s", i + 1)].install_disk, null),
         var.cluster.install_disk
@@ -161,6 +163,8 @@ locals {
         try(var.worker.overrides[format("worker-%s", i + 1)].disk, null),
         var.worker.specs.disk
       )
+
+      ssd_emulation = var.worker.specs.ssd_emulation
 
       install_disk = coalesce(
         try(var.worker.overrides[format("worker-%s", i + 1)].install_disk, null),
